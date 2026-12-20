@@ -1,63 +1,54 @@
+<h1 align="center">Hi, I'm Vyacheslav 👋</h1>
+
 <p align="center">
-    <h1 align="center">Hi! I'm Vyacheslav 👋</h1>
-  </p>
-  <p align="center">
-    <i style="font-size: 1.2em;">🚀 Gameplay Developer | Unity & C# Enthusiast</i><br>
-    <i style="font-size: 1.1em;">Focused on creating responsive movement and immersive combat mechanics</i>
-  </p>
+  <strong>Gameplay developer · Unity &amp; C#</strong><br>
+  I work on character movement, combat, and animation.<br>
+  <a href="mailto:filladmirow@gmail.com">filladmirow@gmail.com</a>
+</p>
 
-  ---
+## [CubeRift](https://github.com/fill-lg/CubeRift)
 
-  ### 🧑‍💻 About Me
+I'm building a third-person voxel action roguelike. Pick a **Warrior**, **Archer**, or **Mage** and choose your route through seeded rooms. With a boss ahead, do you risk an elite fight for extra XP or take the path to a sanctuary?
 
-  I am a dedicated Gameplay Developer specializing in creating dynamic and polished player experiences. My main focus is on the intersection of physics and animation, ensuring that every movement feels "snappy" and intuitive to the player.
+<p align="center">
+  <a href="https://github.com/fill-lg/CubeRift">
+    <img src="https://raw.githubusercontent.com/fill-lg/CubeRift/v0.15.0/Screenshots/boss.gif" alt="The Warrior defeats the Rift Warden in phase three and opens the next portal" width="696">
+  </a>
+</p>
 
-  *   🎯 **Specialization**: FPS Movement, Combat Systems, and Animation State Machines.
-  *   🌱 **Current Focus**: Deepening knowledge in advanced C# architecture and game physics.
-  *   🚀 **Goal**: Building a high-quality portfolio of technical demos to contribute to a professional game development team.
-  *   📫 **Contact**: [filladmirow@gmail.com](mailto:filladmirow@gmail.com)
+<p align="center">
+  <a href="https://github.com/fill-lg/CubeRift/releases/tag/v0.15.0"><strong>CubeRift v0.15.0 preview</strong></a>
+  &nbsp;·&nbsp; <a href="https://github.com/fill-lg/CubeRift/releases/download/v0.15.0/CubeRift-Windows-v0.15.0.zip">Windows x64 (ZIP)</a>
+  &nbsp;·&nbsp; <a href="https://github.com/fill-lg/CubeRift/releases/download/v0.15.0/CubeRift-Checkpoint-macOS.zip">Mac with Apple silicon (ZIP)</a>
+</p>
 
-  ---
+- **Reading the boss.** Watch the floor in the clip. The [Rift Warden’s attack cues](https://github.com/fill-lg/CubeRift/blob/v0.15.0/Assets/Scripts/BossBrain.cs#L525-L535) show a red arc before a sword sweep and a circle before a ground slam.
+- **Chaining attacks.** I added a [140 ms input buffer](https://github.com/fill-lg/CubeRift/blob/v0.15.0/Assets/Scripts/WarriorController.cs#L269-L309) so you can queue the next swing before the first one ends. Dodging clears the queue.
 
-  ### 🌟 Featured Projects
+## More projects
 
-  #### 🎯 [Aim_Ego Demo](https://github.com/fill-lg/Aim_Ego_Demo)
-  **High-Fidelity FPS Controller**
-  *   **Movement Physics**: Implemented Source-style movement, including authentic **Air Strafing** and **Counter-Strafing** for a competitive feel.
-  *   **Animation System**: Built a complex Animator Controller using **Blend Trees** for seamless transitions between Idle, Walk, and Run.
-  *   **Technical Rigging**: Integrated **Humanoid Rig** retargeting to ensure animation compatibility across different character models.
-  *   **Weapon Systems**: Developed a modular slot-based weapon system with ViewModels and procedural effects.
+**[Aim_Ego Demo](https://github.com/fill-lg/Aim_Ego_Demo)** · `Unity` `C#`
 
-  #### 🤖 [AI GameDev Assistant](https://github.com/fill-lg/ai-gamedev-assistant)
-  **An engineering pet project for exploring Unity documentation and C# code through an AI agent. The project combines MCP tools, local retrieval, modular architecture, and reproducible quality evaluation.**
-  *   **MCP Server**: Built a stdio server with four read-only tools: documentation search, code search, file reading, and Unity project overview.
-  *   **RAG & Citations**: Implemented local BM25 retrieval over Markdown documents with section-based chunking and source citations, including exact line numbers.
-  *   **Agent Architecture**: Designed a provider-neutral tool-use loop with tool error handling, step limits, and call tracing. Added optional Anthropic and OpenAI adapters.
-  *   **Quality & Cost Evaluation**: Implemented source hit rate, keyword recall, latency, token usage tracking, and cost calculation using configurable model pricing.
-  *   **Real Unity Integration**: Documented the actual Aim_Ego architecture and tested the assistant against it — **11/11 evaluation scenarios passed.**
-  *   **Reliability & Security**: Added **20 unit and integration tests**, covering MCP connectivity, the agent loop, and path traversal protection. All project tools are read-only, with no shell execution.
+A first-person controller with Source-style movement. Separate [ground and air acceleration rules](https://github.com/fill-lg/Aim_Ego_Demo/blob/36eed0e1aaf2578db0f5ad7567292a500c84f6ca/Assets/Scripts/PlayerController.cs#L170-L197) let you counter-strafe to a stop or gain speed by turning mid-jump. Blend trees drive locomotion, and [ScriptableObjects](https://github.com/fill-lg/Aim_Ego_Demo/blob/main/Assets/Scripts/Weapons/WeaponConfig.cs) hold weapon settings.
 
-  #### 🏰 [Strategy Game](https://github.com/fill-lg/strategy-game2.0)
-  **Real-Time Strategy Prototype**
-  *   **AI & Pathfinding**: Implemented unit movement and combat AI.
-  *   **World Building**: Created a system for object placement, rotation, and spawning.
-  *   **Game Logic**: Developed core combat mechanics and unit interaction systems.
+**[AI GameDev Assistant](https://github.com/fill-lg/ai-gamedev-assistant)** · `Python` `MCP` `BM25`
 
-  ---
+*How does air strafing work in Aim_Ego?* To answer questions like this, my assistant uses a [read-only MCP server](https://github.com/fill-lg/ai-gamedev-assistant/blob/main/src/gamedev_assistant/mcp_server.py) to search Unity docs and C# code. It cites the relevant lines and passed [all 11 local evaluation cases](https://github.com/fill-lg/ai-gamedev-assistant/blob/main/artifacts/eval-aim-ego.md).
 
-  ### 🛠️ Tech Stack
+**[Lavka · Лавка](https://github.com/fill-lg/lavka)** · `Python` `SQLite` `JavaScript`
 
-  <p align="left">
-    <img src="https://img.shields.io/badge/-Unity-000000?style=flat-square&logo=unity&logoColor=white"/>
-    <img src="https://img.shields.io/badge/-C%23-239120?style=flat-square&logo=csharp&logoColor=white"/>
-    <img src="https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white"/>
-    <img src="https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white"/>
-    <img src="https://img.shields.io/badge/-SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white"/>
-    <img src="https://img.shields.io/badge/-Linux-FCC624?style=flat-square&logo=linux&logoColor=black"/>
-  </p>
+A browser game about growing a kiosk into a chain of stores. Automate restocking, simulate 30 days, then [undo the entire month](https://github.com/fill-lg/lavka/blob/34237c7ebd5f99b15dddee681a22376aa16409f1/game.py#L42-L60) in one SQLite transaction, even after restarting the game.
 
-  ---
+**[Strategy Game](https://github.com/fill-lg/strategy-game2.0)** · `Unity` `C#` · Archived
 
-  <p align="center">
-    <img src="https://komarev.com/ghpvc/?username=fill-lg&label=Profile+Views&color=blueviolet&style=flat" alt="Profile Views" />
-  </p>
+An early real-time strategy prototype where you command vehicles, place buildings, and fight AI units.
+
+---
+
+<p align="center">
+  <kbd>Unity</kbd> <kbd>C#</kbd> <kbd>Python</kbd> <kbd>JavaScript</kbd> <kbd>SQLite</kbd> <kbd>Git</kbd> <kbd>Linux</kbd>
+</p>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=fill-lg&amp;label=Profile+Views&amp;color=blueviolet&amp;style=flat" alt="Profile views">
+</p>
