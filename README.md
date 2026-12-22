@@ -1,36 +1,52 @@
 # Hi, I'm Vyacheslav 👋
 
-I build Python tools for exploring code and Unity games where movement and timing matter.
+I build Unity games and Python tools for finding answers in game code.
 
-| If you're looking for… | Start here | What to look at |
-| :--- | :--- | :--- |
-| AI tools & Python | [AI GameDev Assistant](https://github.com/fill-lg/ai-gamedev-assistant) | A question about a Unity project, traced back to its source |
-| Unity & C# | [CubeRift](https://github.com/fill-lg/CubeRift) | A boss fight you can watch, then inspect in C# |
-
-## AI GameDev Assistant · Python / MCP
-
-*How does air strafing work in Aim_Ego?* The [assistant](https://github.com/fill-lg/ai-gamedev-assistant) searches project documentation and reads C# files through a [read-only MCP server](https://github.com/fill-lg/ai-gamedev-assistant/blob/main/src/gamedev_assistant/mcp_server.py). You can inspect the lines it cites instead of trusting an explanation from memory.
-
-- **Try it without an API key:** follow the [quick start](https://github.com/fill-lg/ai-gamedev-assistant#быстрый-запуск). The local mode retrieves excerpts with BM25; it doesn't call a language model.
-- **Check the evidence:** the [Aim_Ego evaluation](https://github.com/fill-lg/ai-gamedev-assistant/blob/main/artifacts/eval-aim-ego.md) passed 11 of 11 local cases for source matches and expected keywords. That's a check on this project's question set, not a score for generated answers.
+**Unity / C# → [CubeRift](https://github.com/fill-lg/CubeRift)** · **AI / Python → [AI GameDev Assistant](https://github.com/fill-lg/ai-gamedev-assistant)**
 
 ## CubeRift · Unity / C#
 
-[CubeRift](https://github.com/fill-lg/CubeRift) is a third-person voxel roguelike. Pick a Warrior, Archer, or Mage and choose a route through seeded rooms. Watch the floor in this boss fight: the red arc warns of a sweep, the circle of a ground slam.
+In this voxel roguelike, players need to read a boss attack before it lands. A floor arc warns of a sweep; a circle warns of a slam. A [140 ms input buffer][buffer] lets you queue your next swing, but a dodge cancels it.
 
-<p align="center">
-  <a href="https://github.com/fill-lg/CubeRift">
-    <img src="https://raw.githubusercontent.com/fill-lg/CubeRift/v0.15.0/Screenshots/boss.gif" alt="The Warrior fights the Rift Warden and opens the next portal" width="600">
-  </a>
-</p>
+[Watch a 37-second run][run] · [See the boss fight (GIF)][boss-gif] · [See the boss cues in C#][boss] · [Download v0.15.0][release] ([Windows][win]: launch unverified for this version; [Apple silicon][mac]: not notarized).
 
-- **From clip to code:** [attack cues](https://github.com/fill-lg/CubeRift/blob/v0.15.0/Assets/Scripts/BossBrain.cs#L525-L535) and the [140 ms input buffer](https://github.com/fill-lg/CubeRift/blob/v0.15.0/Assets/Scripts/WarriorController.cs#L269-L309). You can queue the next swing before the current one ends; dodging clears the queue.
-- **[v0.15.0 preview](https://github.com/fill-lg/CubeRift/releases/tag/v0.15.0):** [Windows x64 ZIP](https://github.com/fill-lg/CubeRift/releases/download/v0.15.0/CubeRift-Windows-v0.15.0.zip) (launch not yet verified for this version) · [Apple silicon ZIP](https://github.com/fill-lg/CubeRift/releases/download/v0.15.0/CubeRift-Checkpoint-macOS.zip) (not notarized).
+## AI GameDev Assistant · Python / MCP
 
-## Other work
+How does movement speed reach a Unity animation? The assistant searches Markdown with BM25, finds the symbol in C#, then reads the matching lines. The demo shows the tool calls and cited answer; local mode uses no API key or language model.
 
-- **[Aim_Ego Demo](https://github.com/fill-lg/Aim_Ego_Demo)** · Unity controller with Source-style movement. Compare the [ground and air acceleration rules](https://github.com/fill-lg/Aim_Ego_Demo/blob/36eed0e1aaf2578db0f5ad7567292a500c84f6ca/Assets/Scripts/PlayerController.cs#L170-L197); weapon settings live in [ScriptableObjects](https://github.com/fill-lg/Aim_Ego_Demo/blob/main/Assets/Scripts/Weapons/WeaponConfig.cs).
-- **[Lavka · Лавка](https://github.com/fill-lg/lavka)** · Python and SQLite shop simulator. Skip 30 days, restart, then [undo the whole month in one transaction](https://github.com/fill-lg/lavka/blob/34237c7ebd5f99b15dddee681a22376aa16409f1/game.py#L42-L60). The [development notes](https://github.com/fill-lg/lavka/blob/main/AI.md) document how Codex was used and why undo was added.
-- **[Strategy Game](https://github.com/fill-lg/strategy-game2.0)** · Archived early Unity prototype for commanding vehicles and placing buildings.
+[Watch the terminal demo][assistant-demo] · [Run it locally][start] · [Read the citation checks][citations]. Local regression results: [8/8 sample][sample], [11/11 Aim_Ego][aim-eval], [9/10 challenge][challenge]. The one diagnostic miss was a paraphrase about blending walk and run animations. These scores describe those question sets, not general answer accuracy.
 
-[Email me](mailto:filladmirow@gmail.com)
+## Aim_Ego Demo · Unity / C#
+
+How can the player gain speed in mid-air without accelerating forever in one direction? The [controller][movement] adds speed only while velocity along the input direction is below a cap; it does not cap total horizontal speed. The HUD shows the result; [PlayMode tests][movement-tests] check the air cap and direction changes on the ground.
+
+[Watch the 18-second movement demo][movement-demo] · [Open the playable scene](https://github.com/fill-lg/Aim_Ego_Demo#run-the-scene).
+
+## Lavka · Python / SQLite
+
+Accidentally skipped a month in a two-shop simulation? One SQLite transaction [restores the previous state and trims the ledger][undo]. A [regression test][undo-test] checks that cash, stock, day and journal entries return to their earlier values. The [development notes][process] distinguish my feedback about undo from Codex's implementation.
+
+[Watch the shop workflow][shop-demo] · [Run Lavka locally](https://github.com/fill-lg/lavka).
+
+Earlier work: [archived Unity strategy prototype](https://github.com/fill-lg/strategy-game2.0) · [Email me](mailto:filladmirow@gmail.com)
+
+[buffer]: https://github.com/fill-lg/CubeRift/blob/v0.15.0/Assets/Scripts/WarriorController.cs#L62
+[boss]: https://github.com/fill-lg/CubeRift/blob/v0.15.0/Assets/Scripts/BossBrain.cs#L525-L535
+[run]: https://github.com/fill-lg/CubeRift/blob/main/Screenshots/run.mp4
+[boss-gif]: https://raw.githubusercontent.com/fill-lg/CubeRift/v0.15.0/Screenshots/boss.gif
+[release]: https://github.com/fill-lg/CubeRift/releases/tag/v0.15.0
+[win]: https://github.com/fill-lg/CubeRift/releases/download/v0.15.0/CubeRift-Windows-v0.15.0.zip
+[mac]: https://github.com/fill-lg/CubeRift/releases/download/v0.15.0/CubeRift-Checkpoint-macOS.zip
+[assistant-demo]: https://github.com/fill-lg/ai-gamedev-assistant/blob/main/docs/demo.gif
+[start]: https://github.com/fill-lg/ai-gamedev-assistant#запуск-без-ключей
+[citations]: https://github.com/fill-lg/ai-gamedev-assistant/blob/main/src/gamedev_assistant/evidence.py
+[sample]: https://github.com/fill-lg/ai-gamedev-assistant/blob/main/artifacts/checked/sample.md
+[aim-eval]: https://github.com/fill-lg/ai-gamedev-assistant/blob/main/artifacts/checked/aim-ego.md
+[challenge]: https://github.com/fill-lg/ai-gamedev-assistant/blob/main/artifacts/checked/challenge.md
+[movement]: https://github.com/fill-lg/Aim_Ego_Demo/blob/36eed0e1aaf2578db0f5ad7567292a500c84f6ca/Assets/Scripts/PlayerController.cs#L170-L197
+[movement-tests]: https://github.com/fill-lg/Aim_Ego_Demo/blob/main/Assets/Tests/SampleSceneTests.cs
+[movement-demo]: https://github.com/fill-lg/Aim_Ego_Demo/blob/main/Docs/movement-demo.gif
+[undo]: https://github.com/fill-lg/lavka/blob/34237c7ebd5f99b15dddee681a22376aa16409f1/game.py#L42-L60
+[undo-test]: https://github.com/fill-lg/lavka/blob/main/test_game.py
+[process]: https://github.com/fill-lg/lavka/blob/main/AI.md
+[shop-demo]: https://github.com/fill-lg/lavka/blob/main/screenshots/workflow.gif
