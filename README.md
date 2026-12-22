@@ -18,13 +18,13 @@ How does movement speed reach a Unity animation? The assistant searches Markdown
 
 ## Aim_Ego Demo · Unity / C#
 
-How can the player gain speed in mid-air without accelerating forever in one direction? The [controller][movement] adds speed only while velocity along the input direction is below a cap; it does not cap total horizontal speed. The HUD shows the result; [PlayMode tests][movement-tests] check the air cap and direction changes on the ground.
+How can the player gain speed in mid-air without accelerating forever in one direction? The [controller][movement] adds speed only while velocity along the input direction is below a cap; it does not cap total horizontal speed. The HUD shows the result. [12/12 PlayMode tests passed on macOS][movement-qa], including [air-cap and ground direction checks][movement-tests].
 
 [Watch the 18-second movement demo][movement-demo] · [Open the playable scene](https://github.com/fill-lg/Aim_Ego_Demo#run-the-scene).
 
 ## Lavka · Python / SQLite
 
-Accidentally skipped a month in a two-shop simulation? One SQLite transaction [restores the previous state and trims the ledger][undo]. A [regression test][undo-test] checks that cash, stock, day and journal entries return to their earlier values. The [development notes][process] distinguish my feedback about undo from Codex's implementation.
+Accidentally skipped a month in a two-shop simulation? One SQLite transaction [restores the previous state and trims the ledger][undo]. All 12 local tests passed, including [30-day rollback][undo-test] and [undoing a sale after restarting the server][restart-test]. The [development notes][process] distinguish my feedback about undo from Codex's implementation.
 
 [Watch the shop workflow][shop-demo] · [Run Lavka locally](https://github.com/fill-lg/lavka).
 
@@ -44,9 +44,11 @@ Earlier work: [archived Unity strategy prototype](https://github.com/fill-lg/str
 [aim-eval]: https://github.com/fill-lg/ai-gamedev-assistant/blob/main/artifacts/checked/aim-ego.md
 [challenge]: https://github.com/fill-lg/ai-gamedev-assistant/blob/main/artifacts/checked/challenge.md
 [movement]: https://github.com/fill-lg/Aim_Ego_Demo/blob/36eed0e1aaf2578db0f5ad7567292a500c84f6ca/Assets/Scripts/PlayerController.cs#L170-L197
+[movement-qa]: https://github.com/fill-lg/Aim_Ego_Demo/blob/main/Docs/verification.md
 [movement-tests]: https://github.com/fill-lg/Aim_Ego_Demo/blob/main/Assets/Tests/SampleSceneTests.cs
 [movement-demo]: https://github.com/fill-lg/Aim_Ego_Demo/blob/main/Docs/movement-demo.gif
 [undo]: https://github.com/fill-lg/lavka/blob/34237c7ebd5f99b15dddee681a22376aa16409f1/game.py#L42-L60
 [undo-test]: https://github.com/fill-lg/lavka/blob/main/test_game.py
+[restart-test]: https://github.com/fill-lg/lavka/blob/main/test_http.py
 [process]: https://github.com/fill-lg/lavka/blob/main/AI.md
 [shop-demo]: https://github.com/fill-lg/lavka/blob/main/screenshots/workflow.gif
