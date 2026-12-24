@@ -22,11 +22,13 @@ How can the player gain speed in mid-air without accelerating forever in one dir
 
 [Watch the 18-second movement demo][movement-demo] · [Open the playable scene](https://github.com/fill-lg/Aim_Ego_Demo#run-the-scene).
 
-## Lavka · Python / SQLite
+## Lavka · AI Retail Automation (Python / SQLite)
 
-Accidentally skipped a month in a two-shop simulation? One SQLite transaction [restores the previous state and trims the ledger][undo]. All 12 local tests passed, including [30-day rollback][undo-test] and [undoing a sale after restarting the server][restart-test]. The [development notes][process] distinguish my feedback about undo from Codex's implementation.
+Lavka ranks products from CSV and JSON price lists and drafts listings for a demo storefront. A [supplier’s price list][lavka-source] gives a hat’s color but leaves out the material. Add “made of wool” to the draft and [Lavka blocks publication][lavka-qa]. Each listing also needs an editor’s approval and supplier permission for that SKU.
 
-[Watch the shop workflow][shop-demo] · [Run Lavka locally](https://github.com/fill-lg/lavka).
+An optional local Qwen model chooses from descriptions based on supplier data. [On all 30 demo products][lavka-eval], it picked the same wording as the built-in template. [61 tests passed on both Python 3.9 and 3.13][lavka-ci].
+
+[Watch the 20-second demo][lavka-demo] · [Run locally without an API key][lavka-start] · [Original shop simulation][shop-demo] · [Development notes][process].
 
 Earlier work: [archived Unity strategy prototype](https://github.com/fill-lg/strategy-game2.0) · [Email me](mailto:filladmirow@gmail.com)
 
@@ -47,8 +49,11 @@ Earlier work: [archived Unity strategy prototype](https://github.com/fill-lg/str
 [movement-qa]: https://github.com/fill-lg/Aim_Ego_Demo/blob/main/Docs/verification.md
 [movement-tests]: https://github.com/fill-lg/Aim_Ego_Demo/blob/main/Assets/Tests/SampleSceneTests.cs
 [movement-demo]: https://github.com/fill-lg/Aim_Ego_Demo/blob/main/Docs/movement-demo.gif
-[undo]: https://github.com/fill-lg/lavka/blob/34237c7ebd5f99b15dddee681a22376aa16409f1/game.py#L42-L60
-[undo-test]: https://github.com/fill-lg/lavka/blob/main/test_game.py
-[restart-test]: https://github.com/fill-lg/lavka/blob/main/test_http.py
+[lavka-source]: https://github.com/fill-lg/lavka/blob/2a46c2ce2487e4ef8f57e8bc8c53cdcb8a2e7954/fixtures/0.csv
+[lavka-qa]: https://github.com/fill-lg/lavka/blob/2a46c2ce2487e4ef8f57e8bc8c53cdcb8a2e7954/retail/quality.py#L35-L46
+[lavka-eval]: https://github.com/fill-lg/lavka/blob/main/docs/evaluation.md
+[lavka-ci]: https://github.com/fill-lg/lavka/actions/runs/51600934745
+[lavka-demo]: https://github.com/fill-lg/lavka/blob/main/screenshots/retail.gif
+[lavka-start]: https://github.com/fill-lg/lavka#запуск
 [process]: https://github.com/fill-lg/lavka/blob/main/AI.md
 [shop-demo]: https://github.com/fill-lg/lavka/blob/main/screenshots/workflow.gif
